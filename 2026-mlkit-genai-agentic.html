@@ -526,10 +526,10 @@
             /* ---------- title slide ---------- */
             .lineart {
                 position: absolute;
-                right: 20px;
-                top: 0;
-                width: 440px;
-                height: 900px;
+                right: 0;
+                bottom: 0;
+                width: 600px;
+                height: 640px;
             }
             .t-note {
                 position: absolute;
@@ -574,11 +574,37 @@
                 gap: 24px;
                 align-items: flex-start;
             }
+            .speaker .av-wrap {
+                position: relative;
+                flex: none;
+                width: 108px;
+                height: 108px;
+            }
             .speaker img.av {
-                width: 84px;
-                height: 84px;
+                width: 108px;
+                height: 108px;
                 border-radius: 50%;
                 object-fit: cover;
+            }
+            .speaker img.av-alt {
+                position: absolute;
+                inset: 0;
+                transform: scale(0.92);
+            }
+            .speaker img.av-alt.show {
+                transform: none;
+            }
+            .speaker .nk {
+                display: inline-grid;
+            }
+            .speaker .nk > * {
+                grid-area: 1 / 1;
+            }
+            .speaker .nk-a {
+                transition: opacity 0.35s ease;
+            }
+            .speaker .nk:has(.nk-b.show) .nk-a {
+                opacity: 0;
             }
             .speaker .nm {
                 font-size: 29px;
@@ -1671,26 +1697,33 @@
 
         <div id="stage">
             <!-- ================= TITLE ================= -->
-            <section class="slide" data-title="Title">
-                <svg class="lineart" viewBox="0 0 440 900" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
-                    <rect x="80" y="170" width="280" height="540" rx="44" fill="#f7f7f7" stroke="#cfcfcf" stroke-width="3" />
-                    <rect x="190" y="192" width="60" height="8" rx="4" fill="#dcdcdc" />
-                    <rect x="170" y="238" width="162" height="62" rx="20" fill="#e3e3e3" />
-                    <path d="M192 260 H308 M192 279 H262" stroke="#c4c7c5" stroke-width="6" />
-                    <rect x="106" y="324" width="204" height="98" rx="20" fill="#ffffff" stroke="#dadce0" stroke-width="2" />
-                    <path d="M134 339 C134 346.54 139.46 352 147 352 C139.46 352 134 357.46 134 365 C134 357.46 128.54 352 121 352 C128.54 352 134 346.54 134 339Z" fill="#1e8e3e" />
-                    <path d="M160 352 H286 M130 378 H286 M130 400 H228" stroke="#dadce0" stroke-width="6" />
-                    <rect x="106" y="448" width="228" height="80" rx="16" fill="#ffffff" stroke="#1e8e3e" stroke-width="2.5" stroke-dasharray="7 7" />
-                    <text x="126" y="482" font-family="JetBrains Mono, monospace" font-size="17" font-weight="600" fill="#1e8e3e">@AppFunction</text>
-                    <text x="126" y="508" font-family="JetBrains Mono, monospace" font-size="17" fill="#9aa0a6">addExpense(…)</text>
-                    <circle cx="128" cy="566" r="15" fill="#ceead6" />
-                    <path d="M121 566 l5 5 l9 -10" stroke="#1e8e3e" stroke-width="3" />
-                    <path d="M158 566 H290" stroke="#dadce0" stroke-width="6" />
-                    <rect x="104" y="628" width="232" height="46" rx="23" fill="#ffffff" stroke="#dadce0" stroke-width="2" />
-                    <circle cx="311" cy="651" r="13" fill="#dadce0" />
-                    <path d="M372 130 C372 156.68 391.32 176 418 176 C391.32 176 372 195.32 372 222 C372 195.32 352.68 176 326 176 C352.68 176 372 156.68 372 130Z" fill="#1e8e3e" />
-                    <path d="M412 263 C412 270.54 417.46 276 425 276 C417.46 276 412 281.46 412 289 C412 281.46 406.54 276 399 276 C406.54 276 412 270.54 412 263Z" fill="#c4c7c5" />
-                    <path d="M44 616 C44 629.92 54.08 640 68 640 C54.08 640 44 650.08 44 664 C44 650.08 33.92 640 20 640 C33.92 640 44 629.92 44 616Z" stroke="#c4c7c5" stroke-width="3" />
+            <section class="slide" data-title="Title" data-steps="1">
+                <svg class="lineart" viewBox="0 0 600 640" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+                    <circle cx="600" cy="640" r="470" fill="#f3f8f4" />
+                    <circle cx="600" cy="640" r="560" stroke="#dfe9e2" stroke-width="2" stroke-dasharray="4 12" />
+                    <!-- user bubble -->
+                    <path d="M274 60 H546 A34 34 0 0 1 580 94 V162 A8 8 0 0 1 572 170 H274 A34 34 0 0 1 240 136 V94 A34 34 0 0 1 274 60Z" fill="#e3e3e3" />
+                    <text x="274" y="126" font-family="Google Sans, Inter, sans-serif" font-size="30" font-weight="500" fill="#3c3c3c">Lunch 50k, via Jago</text>
+                    <!-- tool call -->
+                    <rect x="140" y="232" width="420" height="104" rx="22" fill="#ffffff" stroke="#1e8e3e" stroke-width="2.5" stroke-dasharray="8 8" />
+                    <text x="170" y="276" font-family="JetBrains Mono, monospace" font-size="24" font-weight="600" fill="#1e8e3e">@AppFunction</text>
+                    <text x="170" y="312" font-family="JetBrains Mono, monospace" font-size="22" fill="#9aa0a6">addExpense(50000, …)</text>
+                    <circle cx="516" cy="284" r="22" fill="#ceead6" />
+                    <path d="M506 284 l7 7 l13 -14" stroke="#1e8e3e" stroke-width="3.5" />
+                    <!-- Nano reply -->
+                    <rect x="40" y="366" width="560" height="148" rx="34" fill="#ffffff" stroke="#dadce0" stroke-width="2" />
+                    <path d="M82 392 C82 402.5 89.5 410 100 410 C89.5 410 82 417.5 82 428 C82 417.5 74.5 410 64 410 C74.5 410 82 402.5 82 392Z" fill="#1e8e3e" />
+                    <text x="118" y="421" font-family="Google Sans, Inter, sans-serif" font-size="28" font-weight="500" fill="#3c3c3c">Added Rp 50.000 for lunch</text>
+                    <text x="118" y="463" font-family="Google Sans, Inter, sans-serif" font-size="28" fill="#80868b">from your Bank Jago account.</text>
+                    <path d="M118 490 H236" stroke="#e8eaed" stroke-width="6" />
+                    <!-- input pill (bleeds off bottom-right) -->
+                    <rect x="76" y="554" width="600" height="96" rx="48" fill="#ffffff" stroke="#dadce0" stroke-width="2" />
+                    <text x="120" y="612" font-family="Google Sans, Inter, sans-serif" font-size="27" fill="#9aa0a6">Ask your app…</text>
+                    <circle cx="546" cy="602" r="30" fill="#1e8e3e" />
+                    <path d="M546 616 V590 M535 600 L546 589 L557 600" stroke="#ffffff" stroke-width="4" />
+                    <!-- sparkles -->
+                    <path d="M110 14 C110 40 129 59 155 59 C129 59 110 78 110 104 C110 78 91 59 65 59 C91 59 110 40 110 14Z" fill="#1e8e3e" />
+                    <path d="M70 290 C70 299 76 305 85 305 C76 305 70 311 70 320 C70 311 64 305 55 305 C64 305 70 299 70 290Z" fill="#c4c7c5" />
                 </svg>
 
                 <div class="t-brand">
@@ -1710,9 +1743,12 @@
                 <div class="t-sub">on-device, powered by Gemini Nano</div>
 
                 <div class="speaker">
-                    <img class="av" src="assets/2026-mlkit-genai-agentic/img/isfa.jpg" alt="Muh Isfhani Ghiath" />
+                    <span class="av-wrap">
+                        <img class="av" src="assets/2026-mlkit-genai-agentic/img/isfa.jpg" alt="Muh Isfhani Ghiath" />
+                        <img class="av av-alt" src="assets/2026-mlkit-genai-agentic/img/isfa-mks.jpg" alt="Muh Isfhani Ghiath, as a kid" data-step="1" />
+                    </span>
                     <div>
-                        <div class="nm">Muh Isfhani Ghiath (isfa)</div>
+                        <div class="nm">Muh Isfhani Ghiath <span class="nk"><span class="nk-a">(isfa)</span><span class="nk-b" data-step="1">(ippang)</span></span></div>
                         <div class="rl">Mobile Platform Architect</div>
                         <div class="bd">
                             <span><img src="assets/2026-mlkit-genai-agentic/img/android.png" alt="" />GDE Android</span>
@@ -1725,8 +1761,8 @@
             <!-- ================= ADS VIBES ================= -->
             <section class="slide" data-title="Android Dev Summit">
                 <div class="ev-corner" data-event-logo><img alt="" /><span></span></div>
-                <div class="h-title">Android Dev Summit 🇺🇸, <span class="mute">last month</span></div>
-                <div class="abs ads-sub">One session stuck with me. It's today's topic.</div>
+                <div class="h-title" style="white-space: nowrap">Android Dev Summit 🇺🇸, <span class="mute">Mountain View, CA</span></div>
+                <div class="abs ads-sub">Two days of sessions, and one topic I couldn't stop thinking about.</div>
                 <div class="ads-grid">
                     <div class="ph tall"><span>Photo 1</span><img src="assets/2026-mlkit-genai-agentic/img/ads-1.jpg" alt="Me at the Android sign" style="object-position: 50% 62%" onerror="this.remove()" /></div>
                     <div class="ph "><span>Photo 2</span><img src="assets/2026-mlkit-genai-agentic/img/ads-2.jpg" alt="Android MCP, powered by AppFunctions API" style="object-position: 50% 46%" onerror="this.remove()" /></div>
@@ -1868,7 +1904,7 @@
             <!-- ================= GEMINI NANO 4 ================= -->
             <section class="slide gridbg" data-title="Gemini Nano 4">
                 <div class="panel">
-                    <div class="statement">Gemini Nano 4 is<br /><span class="mark">available today</span></div>
+                    <div class="statement">Gemini Nano 4 is<br /><span class="mark">available right now</span></div>
                     <div class="big-cap">on select flagship devices</div>
                 </div>
             </section>
@@ -2393,7 +2429,7 @@
             <section class="slide" data-title="Thanks">
                 <div class="thanks-grid"></div>
                 <div class="t-logo" data-event-logo><img alt="" /><span></span></div>
-                <div class="thanks">Thanks! <span style="color: var(--mute-2)">barakallah fiik</span></div>
+                <div class="thanks">Pammopporanga’ <span style="color: var(--mute-2)">barakallah fiik</span></div>
                 <div class="contact">
                     <a href="https://x.com/isfhaani" target="_blank" rel="noopener"><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l7.5 10L3 21h2.5l6-7.5L17 21h4l-7.8-10.5L20.5 3H18l-5.7 7.2L7.5 3H3z" fill="currentColor"/></svg>isfhaani</a>
                     <a href="https://isfa.dev" target="_blank" rel="noopener">isfa.dev</a>
