@@ -195,6 +195,51 @@
                 display: flex;
             }
 
+            /* ---------- GDG chapter lockup (title slide, ?gdg=<city>) ---------- */
+            .t-brand {
+                position: absolute;
+                left: 64px;
+                top: 76px;
+                display: flex;
+                align-items: center;
+                gap: 36px;
+            }
+            .t-brand .t-logo {
+                position: static;
+            }
+            .t-gdg {
+                display: none;
+                align-items: center;
+                gap: 18px;
+                font-size: 32px;
+                font-weight: 600;
+                letter-spacing: -0.015em;
+                color: var(--ink);
+                white-space: nowrap;
+            }
+            .t-gdg img {
+                height: 42px;
+                width: auto;
+            }
+            body.has-gdg .t-gdg {
+                display: flex;
+            }
+            .t-gdg .ev-chip {
+                margin-left: 6px;
+                font-size: 20px;
+                font-weight: 600;
+                letter-spacing: -0.01em;
+                padding: 8px 18px;
+                border-radius: 999px;
+                background: var(--white);
+                border: 2px solid var(--line);
+                color: var(--ink-2);
+            }
+            body.has-gdg.has-event .t-gdg + .t-logo {
+                padding-left: 36px;
+                border-left: 2px solid var(--line);
+            }
+
             /* ---------- white grid (stat / statement) ---------- */
             .gridbg {
                 background-color: var(--white);
@@ -489,7 +534,7 @@
             .t-note {
                 position: absolute;
                 right: 64px;
-                top: 62px;
+                top: 86px;
                 font-size: 20px;
                 color: var(--mute);
             }
@@ -1563,6 +1608,7 @@
                 user-select: none;
                 z-index: 5;
             }
+            #hud.show,
             body:hover #hud {
                 opacity: 1;
             }
@@ -1647,7 +1693,14 @@
                     <path d="M44 616 C44 629.92 54.08 640 68 640 C54.08 640 44 650.08 44 664 C44 650.08 33.92 640 20 640 C33.92 640 44 629.92 44 616Z" stroke="#c4c7c5" stroke-width="3" />
                 </svg>
 
-                <div class="t-logo" data-event-logo><img alt="" /><span></span></div>
+                <div class="t-brand">
+                    <div class="t-gdg" data-gdg>
+                        <img src="assets/2026-mlkit-genai-agentic/img/gdg-logo.svg" alt="Google Developer Groups" />
+                        <span></span>
+                        <span class="ev-chip">DevFest 2026</span>
+                    </div>
+                    <div class="t-logo" data-event-logo><img alt="" /><span></span></div>
+                </div>
                 <div class="t-note">* opinions are my own</div>
 
                 <div class="t-title">
@@ -1885,8 +1938,8 @@
                     An expense tracker that reads your bank alert emails, with an assistant powered by <span class="green">ML Kit GenAI</span> and <span class="green">AppFunctions</span>, fully on device.
                 </div>
                 <div class="abs" style="left: 100px; top: 580px; display: flex; align-items: center; gap: 32px">
-                    <img src="assets/2026-mlkit-genai-agentic/img/qr-money-tracker.jpg" alt="QR code to github.com/isfaaghyth/money-tracker" style="width: 210px; height: 210px; border-radius: 12px" />
-                    <a href="https://github.com/isfaaghyth/money-tracker" target="_blank" rel="noopener" style="color: #fff; font-size: 30px; font-weight: 600; text-decoration: none; letter-spacing: -0.02em; line-height: 1.3">github.com/isfaaghyth/<br />money-tracker</a>
+                    <img src="assets/2026-mlkit-genai-agentic/img/qr-money-ai-demo.png" alt="QR code to github.com/isfaaghyth/money-ai-demo" style="width: 210px; height: 210px; border-radius: 12px" />
+                    <a href="https://github.com/isfaaghyth/money-ai-demo" target="_blank" rel="noopener" style="color: #fff; font-size: 30px; font-weight: 600; text-decoration: none; letter-spacing: -0.02em; line-height: 1.3">github.com/isfaaghyth/<br />money-ai-demo</a>
                 </div>
                 <img class="abs" src="assets/2026-mlkit-genai-agentic/img/mt-home.jpg" alt="Money Tracker home: greeting, spending this month and the month-to-month chart" style="left: 1060px; top: 56px; height: 788px; border-radius: 44px" />
             </section>
@@ -2329,7 +2382,7 @@
                 <div class="ev-corner" data-event-logo><img alt="" /><span></span></div>
                 <div class="abs" style="left: 100px; top: 160px; font-size: 66px; font-weight: 600; letter-spacing: -0.035em">Start building <span class="green">today</span></div>
                 <div class="links">
-                    <a href="https://github.com/isfaaghyth/money-tracker" target="_blank" rel="noopener">github.com/isfaaghyth/money-tracker<span>sample app</span></a>
+                    <a href="https://github.com/isfaaghyth/money-ai-demo" target="_blank" rel="noopener">github.com/isfaaghyth/money-ai-demo<span>sample app</span></a>
                     <a href="https://goo.gle/android-skills" target="_blank" rel="noopener">goo.gle/android-skills<span>agent skills</span></a>
                     <a href="https://goo.gle/aicore-dev-preview" target="_blank" rel="noopener">goo.gle/aicore-dev-preview<span>developer preview</span></a>
                 </div>
@@ -2409,6 +2462,22 @@
                     } else asText();
                 });
                 if (ev.name) document.title += " · " + ev.name;
+            })();
+
+            /* ---------- GDG chapter: ?gdg=semarang → logo + "GDG Semarang" on the title slide ---------- */
+            (function applyGdg() {
+                const raw = (new URLSearchParams(location.search).get("gdg") || "").trim();
+                const city = raw
+                    .replace(/^gdg[\s_-]*/i, "")
+                    .split(/[\s_-]+/)
+                    .filter(Boolean)
+                    .map((w) => w[0].toUpperCase() + w.slice(1).toLowerCase())
+                    .join(" ");
+                if (!city) return;
+                const name = "GDG " + city;
+                document.body.classList.add("has-gdg");
+                document.querySelectorAll("[data-gdg] span:not(.ev-chip)").forEach((el) => (el.textContent = name));
+                document.title += " · " + name;
             })();
 
             /* ---------- shared journey content ---------- */
@@ -2504,11 +2573,35 @@
                     prev();
                 } else if (e.key === "Home") go(0);
                 else if (e.key === "End") go(total - 1);
-                else if (e.key === "f" || e.key === "F") {
-                    if (!document.fullscreenElement) document.documentElement.requestFullscreen();
-                    else document.exitFullscreen();
-                }
+                else if (e.key === "f" || e.key === "F") toggleFullscreen();
             });
+
+            /* Full screen via the page (hides all browser chrome, unlike ⌃⌘F with a pinned toolbar).
+             * Falls back to the WebKit prefix; if the page can't go full screen (e.g. inside an
+             * embedded webview / iframe without allowfullscreen) it says how to do it manually. */
+            function toggleFullscreen() {
+                const d = document,
+                    el = d.documentElement;
+                const isFs = d.fullscreenElement || d.webkitFullscreenElement;
+                const req = el.requestFullscreen || el.webkitRequestFullscreen;
+                const exit = d.exitFullscreen || d.webkitExitFullscreen;
+                const enabled = d.fullscreenEnabled ?? d.webkitFullscreenEnabled ?? !!req;
+                if (isFs) return exit.call(d);
+                if (!req || !enabled) return fsHint();
+                try {
+                    const r = req.call(el, { navigationUI: "hide" });
+                    if (r && r.catch) r.catch(fsHint);
+                } catch (_) {
+                    fsHint();
+                }
+            }
+            function fsHint() {
+                hud.textContent = "Full screen blocked here. Open the deck in a regular browser tab, then press F (or ⌃⌘F on macOS).";
+                hud.classList.add("show");
+                setTimeout(() => hud.classList.remove("show"), 4000);
+            }
+            addEventListener("fullscreenchange", fit);
+            addEventListener("webkitfullscreenchange", fit);
             document.addEventListener("click", (e) => {
                 if (e.target.closest("a")) return;
                 e.clientX < innerWidth / 4 ? prev() : next();
